@@ -129,14 +129,6 @@ export default function MessagesPage() {
                 <h2 className="text-2xl font-bold text-white">
                   {messages.find(m => m.id === selectedMessage)?.subject}
                 </h2>
-                <div className="flex gap-2">
-                  <button className="px-3 py-1.5 bg-[#3A3D45] text-gray-300 rounded hover:bg-[#ee3035] hover:text-white transition-colors text-sm">
-                    Reply
-                  </button>
-                  <button className="px-3 py-1.5 bg-[#3A3D45] text-gray-300 rounded hover:bg-[#ee3035] hover:text-white transition-colors text-sm">
-                    Assign
-                  </button>
-                </div>
               </div>
               
               <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
