@@ -36,7 +36,7 @@ export default function MessagesPage() {
       try {
         const q = query(collection(db, 'tickets'), orderBy('createdAt', 'desc'));
         const querySnapshot = await getDocs(q);
-        
+
         const fetchedMessages = querySnapshot.docs.map(doc => {
           const data = doc.data();
           return {
@@ -59,7 +59,7 @@ export default function MessagesPage() {
             attachments: data.attachments || []
           };
         });
-        
+
         setMessages(fetchedMessages);
       } catch (error) {
         console.error("Error fetching messages:", error);
@@ -82,17 +82,17 @@ export default function MessagesPage() {
           </h2>
           <div className="relative">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-gray-400" />
-            <input 
-              type="text" 
-              placeholder="Search messages..." 
+            <input
+              type="text"
+              placeholder="Search messages..."
               className="w-full bg-[#3A3D45] text-white pl-10 pr-4 py-2 rounded-lg border border-gray-600 focus:border-[#ee3035] outline-none text-sm"
             />
           </div>
         </div>
-        
+
         <div className="flex-1 overflow-y-auto">
           {messages.map((msg) => (
-            <div 
+            <div
               key={msg.id}
               onClick={() => setSelectedMessage(msg.id)}
               className={`p-4 border-b border-gray-700 cursor-pointer transition-colors hover:bg-[#3A3D45] ${selectedMessage === msg.id ? 'bg-[#3A3D45] border-l-4 border-l-[#ee3035]' : ''}`}
@@ -104,11 +104,10 @@ export default function MessagesPage() {
               <div className="text-sm font-medium text-gray-300 truncate mb-1">{msg.subject}</div>
               <div className="text-xs text-gray-500 truncate">{msg.preview}</div>
               <div className="mt-2 flex items-center gap-2">
-                <span className={`text-[10px] px-2 py-0.5 rounded-full ${
-                  msg.priority === 'High' ? 'bg-red-500/20 text-red-400' :
-                  msg.priority === 'Medium' ? 'bg-yellow-500/20 text-yellow-400' :
-                  'bg-green-500/20 text-green-400'
-                }`}>
+                <span className={`text-[10px] px-2 py-0.5 rounded-full ${msg.priority === 'High' ? 'bg-red-500/20 text-red-400' :
+                    msg.priority === 'Medium' ? 'bg-yellow-500/20 text-yellow-400' :
+                      'bg-green-500/20 text-green-400'
+                  }`}>
                   {msg.priority}
                 </span>
                 <span className="text-[10px] bg-gray-700 text-gray-300 px-2 py-0.5 rounded-full">
@@ -130,7 +129,7 @@ export default function MessagesPage() {
                   {messages.find(m => m.id === selectedMessage)?.subject}
                 </h2>
               </div>
-              
+
               <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
                 <div className="flex items-center gap-2 text-gray-400">
                   <User className="h-4 w-4" />
@@ -149,14 +148,13 @@ export default function MessagesPage() {
                   <span className="text-white">{messages.find(m => m.id === selectedMessage)?.date}</span>
                 </div>
                 <div className="flex items-center gap-2 text-gray-400">
-                  <div className={`w-2 h-2 rounded-full ${
-                    messages.find(m => m.id === selectedMessage)?.status === 'Open' ? 'bg-blue-500' : 'bg-green-500'
-                  }`} />
+                  <div className={`w-2 h-2 rounded-full ${messages.find(m => m.id === selectedMessage)?.status === 'Open' ? 'bg-blue-500' : 'bg-green-500'
+                    }`} />
                   <span className="text-white">{messages.find(m => m.id === selectedMessage)?.status}</span>
                 </div>
               </div>
             </div>
-            
+
             <div className="p-6 flex-1 overflow-y-auto bg-[#3A3D45]/30 space-y-8">
               {/* Detailed Description */}
               <div>
@@ -197,7 +195,7 @@ export default function MessagesPage() {
                 <div>
                   <h3 className="text-sm font-semibold text-[#ee3035] uppercase tracking-wider mb-3 flex items-center gap-2">
                     <Hash className="h-4 w-4" />
-                    Issue Details
+                    Issue Details!
                   </h3>
                   <div className="bg-[#2C2F36] p-4 rounded-lg border border-gray-700 space-y-3">
                     <div className="flex justify-between border-b border-gray-700 pb-2">
@@ -210,11 +208,10 @@ export default function MessagesPage() {
                     </div>
                     <div className="flex justify-between">
                       <span className="text-gray-500 text-xs">Priority</span>
-                      <span className={`text-sm ${
-                        messages.find(m => m.id === selectedMessage)?.priority === 'High' ? 'text-red-400' :
-                        messages.find(m => m.id === selectedMessage)?.priority === 'Medium' ? 'text-yellow-400' :
-                        'text-green-400'
-                      }`}>{messages.find(m => m.id === selectedMessage)?.priority}</span>
+                      <span className={`text-sm ${messages.find(m => m.id === selectedMessage)?.priority === 'High' ? 'text-red-400' :
+                          messages.find(m => m.id === selectedMessage)?.priority === 'Medium' ? 'text-yellow-400' :
+                            'text-green-400'
+                        }`}>{messages.find(m => m.id === selectedMessage)?.priority}</span>
                     </div>
                   </div>
                 </div>
@@ -229,10 +226,10 @@ export default function MessagesPage() {
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     {messages.find(m => m.id === selectedMessage)?.attachments.map((url, idx) => (
-                      <a 
-                        key={idx} 
-                        href={url} 
-                        target="_blank" 
+                      <a
+                        key={idx}
+                        href={url}
+                        target="_blank"
                         rel="noopener noreferrer"
                         className="flex items-center justify-between bg-[#2C2F36] p-3 rounded-lg border border-gray-700 hover:border-[#ee3035] transition-colors group"
                       >
