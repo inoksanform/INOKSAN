@@ -11,6 +11,7 @@ type Message = {
   ticketId: string;
   subject: string;
   sender: string;
+  email: string;
   company: string;
   date: string;
   status: string;
@@ -43,6 +44,7 @@ export default function MessagesPage() {
             ticketId: data.ticketId || doc.id,
             subject: data.subject || 'No Subject',
             sender: data.contactPerson || 'Unknown Sender',
+            email: data.email || 'No Email provided',
             company: data.companyName || 'Unknown Company',
             date: data.createdAt ? new Date(data.createdAt.seconds * 1000).toLocaleString() : 'No Date',
             status: data.status || 'Open',
@@ -137,10 +139,14 @@ export default function MessagesPage() {
                 </div>
               </div>
               
-              <div className="grid grid-cols-2 gap-4 text-sm">
+              <div className="grid grid-cols-2 lg:grid-cols-3 gap-4 text-sm">
                 <div className="flex items-center gap-2 text-gray-400">
                   <User className="h-4 w-4" />
                   <span className="text-white">{messages.find(m => m.id === selectedMessage)?.sender}</span>
+                </div>
+                <div className="flex items-center gap-2 text-gray-400">
+                  <Mail className="h-4 w-4" />
+                  <span className="text-white">{messages.find(m => m.id === selectedMessage)?.email}</span>
                 </div>
                 <div className="flex items-center gap-2 text-gray-400">
                   <Building2 className="h-4 w-4" />
